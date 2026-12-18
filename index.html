@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loss Esporte Clube (LEC) — A Maior Comunidade de Especuladores do WhatsApp</title>
+  <meta name="description" content="Loss Esporte Clube (LEC): Reis do Bear Market. Comunidade recreativa de especuladores e resenha financeira no WhatsApp." />
+
+  <!-- Favicon oficial -->
+  <link rel="icon" type="image/webp" href="loss esporte clube.webp" id="siteFavicon" />
+
+  <!-- Fontes esportivas e financeiras via Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            lec: {
+              green: '#00BA2E',
+              'green-hover': '#00D636',
+              'green-dark': '#007A1E',
+              bg: '#060806',
+              surface: '#0D110D',
+              card: '#141914',
+              border: '#202B20',
+              loss: '#EF4444',
+            }
+          },
+          fontFamily: {
+            display: ['"Barlow Condensed"', '"Oswald"', 'sans-serif'],
+            sport: ['"Oswald"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base e identidade visual oficial do escudo (Verde #00BA2E, Preto #060806, Branco #FFFFFF) */
+    body {
+      background-color: #060806;
+      color: #FFFFFF;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Fundo de estádio escuro com holofotes verdes e listras verticais sutis */
+    .stadium-bg {
+      background-image:
+        radial-gradient(circle at 50% -5%, rgba(0, 186, 46, 0.22), transparent 48%),
+        radial-gradient(circle at 85% 25%, rgba(0, 214, 54, 0.08), transparent 40%),
+        repeating-linear-gradient(
+          90deg,
+          rgba(0, 186, 46, 0.025) 0px,
+          rgba(0, 186, 46, 0.025) 56px,
+          transparent 56px,
+          transparent 112px
+        );
+    }
+
+    /* Flutuação suave do escudo principal no Hero */
+    @keyframes crest-float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .crest-float {
+      animation: crest-float 4.5s ease-in-out infinite;
+    }
+
+    /* Animação do letreiro (ticker tape) */
+    @keyframes ticker-scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: ticker-scroll 30s linear infinite;
+    }
+    .ticker-track:hover {
+      animation-play-state: paused;
+    }
+
+    /* Indicador de pregão ao vivo */
+    @keyframes live-pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+    .live-dot {
+      animation: live-pulse 1.3s ease-in-out infinite;
+    }
+
+    /* Brilho esmeralda oficial */
+    .glow-green {
+      box-shadow: 0 0 26px rgba(0, 186, 46, 0.35);
+    }
+    .glow-green:hover {
+      box-shadow: 0 0 36px rgba(0, 214, 54, 0.55);
+    }
+    .glow-crest {
+      filter: drop-shadow(0 0 28px rgba(0, 186, 46, 0.42));
+    }
+
+    /* Animação de entrada suave no scroll (IntersectionObserver) */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Scrollbar personalizada */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #060806; }
+    ::-webkit-scrollbar-thumb { background: #202B20; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #00BA2E; }
+  </style>
+</head>
+<body class="stadium-bg min-h-screen antialiased selection:bg-lec-green selection:text-black">
+
+  <!-- =========================================================================
+       1. HEADER / NAVBAR FIXO E RESPONSIVO
+  ========================================================================== -->
+  <header class="sticky top-0 z-40 border-b border-lec-border bg-lec-bg/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+      <!-- Marca com logo oficial -->
+      <a href="#inicio" class="group flex items-center gap-3">
+        <img
+          src="loss esporte clube.webp"
+          alt="Escudo Oficial Loss Esporte Clube (LEC)"
+          class="lec-logo-img h-11 w-11 object-contain transition-transform duration-300 group-hover:scale-105"
+        />
+        <div class="leading-none">
+          <span class="block font-display text-2xl font-extrabold tracking-wide text-white sm:text-3xl">
+            LOSS <span class="text-lec-green">ESPORTE CLUBE</span>
+          </span>
+          <span class="block text-[10px] font-bold uppercase tracking-[0.22em] text-slate-400">
+            LEC • Reis do Bear Market
+          </span>
+        </div>
+      </a>
+
+      <!-- Navegação Desktop -->
+      <nav class="hidden items-center gap-6 lg:flex" aria-label="Navegação principal">
+        <a href="#inicio" class="text-sm font-semibold text-slate-300 transition hover:text-lec-green">Início</a>
+        <a href="#mantos" class="text-sm font-semibold text-slate-300 transition hover:text-lec-green">Mantos</a>
+        <a href="#simulador" class="text-sm font-semibold text-slate-300 transition hover:text-lec-green">Placar</a>
+        <a href="#elenco" class="text-sm font-semibold text-slate-300 transition hover:text-lec-green">Elenco</a>
+        <a href="#grafico" class="text-sm font-semibold text-slate-300 transition hover:text-lec-green">Gráfico</a>
+        <a href="#trofeus" class="text-sm font-semibold text-slate-300 transition hover:text-lec-green">Troféus</a>
+        <a href="#regras" class="text-sm font-semibold text-slate-300 transition hover:text-lec-green">Regras</a>
+      </nav>
+
+      <!-- Botão CTA WhatsApp + Menu Mobile -->
+      <div class="flex items-center gap-3">
+        <a
+          href="#"
+          data-whatsapp-link
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden items-center gap-2 rounded-xl bg-lec-green px-4 py-2.5 text-sm font-extrabold uppercase tracking-wide text-lec-bg transition hover:bg-lec-green-hover glow-green md:inline-flex"
+        >
+          <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.55 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.98 1-3.66-.24-.38a9.88 9.88 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 6.99c0 5.46-4.44 9.9-9.88 9.9Z"/>
+          </svg>
+          WhatsApp
+        </a>
+
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-lec-border bg-lec-surface text-white transition hover:border-lec-green lg:hidden"
+          aria-label="Abrir menu"
+          aria-expanded="false"
+        >
+          <svg id="menuIconOpen" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menuIconClose" class="hidden h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Mobile -->
+    <div id="mobileMenu" class="hidden border-t border-lec-border bg-lec-surface px-4 pb-5 pt-2 lg:hidden">
+      <nav class="flex flex-col gap-1">
+        <a href="#inicio" class="mobile-nav-link rounded-lg px-3 py-2.5 text-sm font-semibold text-slate-200 hover:bg-lec-card hover:text-lec-green">Início</a>
+        <a href="#mantos" class="mobile-nav-link rounded-lg px-3 py-2.5 text-sm font-semibold text-slate-200 hover:bg-lec-card hover:text-lec-green">Mantos Oficiais</a>
+        <a href="#simulador" class="mobile-nav-link rounded-lg px-3 py-2.5 text-sm font-semibold text-slate-200 hover:bg-lec-card hover:text-lec-green">Placar ao Vivo</a>
+        <a href="#elenco" class="mobile-nav-link rounded-lg px-3 py-2.5 text-sm font-semibold text-slate-200 hover:bg-lec-card hover:text-lec-green">Elenco</a>
+        <a href="#grafico" class="mobile-nav-link rounded-lg px-3 py-2.5 text-sm font-semibold text-slate-200 hover:bg-lec-card hover:text-lec-green">Gráfico da Temporada</a>
+        <a href="#desculpas" class="mobile-nav-link rounded-lg px-3 py-2.5 text-sm font-semibold text-slate-200 hover:bg-lec-card hover:text-lec-green">Gerador de Desculpas</a>
+        <a href="#trofeus" class="mobile-nav-link rounded-lg px-3 py-2.5 text-sm font-semibold text-slate-200 hover:bg-lec-card hover:text-lec-green">Sala de Troféus</a>
+        <a href="#regras" class="mobile-nav-link rounded-lg px-3 py-2.5 text-sm font-semibold text-slate-200 hover:bg-lec-card hover:text-lec-green">Estatuto (Regras)</a>
+        <a
+          href="#"
+          data-whatsapp-link
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-lec-green px-4 py-3 text-sm font-extrabold uppercase text-lec-bg"
+        >
+          Entrar na Torcida (WhatsApp)
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Faixa Ticker Tape -->
+  <div class="overflow-hidden border-b border-lec-border bg-[#040604] py-2">
+    <div id="tickerTape" class="ticker-track items-center gap-8 text-xs font-semibold tracking-wider sm:text-sm"></div>
+  </div>
+
+  <main>
+    <!-- =========================================================================
+         2. HERO SECTION (APRESENTAÇÃO DE CLUBE EM ESTÁDIO ESCURO)
+    ========================================================================== -->
+    <section id="inicio" class="relative overflow-hidden py-14 sm:py-20 lg:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid items-center gap-12 lg:grid-cols-12">
+          <!-- Texto principal -->
+          <div class="text-center lg:col-span-7 lg:text-left">
+            <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-lec-green/40 bg-lec-green/10 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-lec-green">
+              <span class="live-dot h-2 w-2 rounded-full bg-lec-green"></span>
+              Comunidade Oficial no WhatsApp • Urso Polar Coroado
+            </div>
+
+            <h1 class="font-display text-6xl font-extrabold uppercase leading-[0.92] tracking-tight text-white sm:text-7xl lg:text-8xl">
+              Loss Esporte <span class="text-lec-green">Clube</span>
+            </h1>
+
+            <p class="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg lg:mx-0">
+              Os verdadeiros <strong class="text-white">Reis do Bear Market</strong>. Uma comunidade de especuladores no WhatsApp onde o mascote é o <strong class="text-lec-green">Urso Polar</strong>, a call de sexta é sagrada e todo stop estourado vira resenha de primeira divisão.
+            </p>
+
+            <!-- Botões CTA -->
+            <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row lg:justify-start">
+              <a
+                href="#"
+                data-whatsapp-link
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex w-full items-center justify-center gap-2.5 rounded-xl bg-lec-green px-7 py-4 text-base font-extrabold uppercase tracking-wide text-lec-bg transition hover:-translate-y-0.5 hover:bg-lec-green-hover glow-green sm:w-auto"
+              >
+                <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.55 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.98 1-3.66-.24-.38a9.88 9.88 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 6.99c0 5.46-4.44 9.9-9.88 9.9Z"/>
+                </svg>
+                Entrar no WhatsApp
+              </a>
+              <a
+                href="#simulador"
+                class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-lec-border bg-lec-card px-7 py-4 text-base font-bold uppercase tracking-wide text-white transition hover:border-lec-green hover:text-lec-green sm:w-auto"
+              >
+                ⚽ Ir ao Simulador
+              </a>
+            </div>
+          </div>
+
+          <!-- Escudo Oficial em destaque -->
+          <div class="flex justify-center lg:col-span-5">
+            <div class="relative flex h-72 w-72 items-center justify-center rounded-full border border-lec-green/25 bg-gradient-to-b from-lec-surface to-lec-bg p-6 sm:h-96 sm:w-96">
+              <div class="absolute inset-3 rounded-full border border-dashed border-lec-green/30"></div>
+              <img
+                src="loss esporte clube.webp"
+                alt="Escudo Oficial Loss Esporte Clube (LEC)"
+                class="lec-logo-img crest-float glow-crest h-full w-full object-contain"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Faixa de estatísticas rápidas do clube -->
+        <div class="mt-14 grid grid-cols-2 gap-4 rounded-2xl border border-lec-border bg-lec-surface/90 p-5 sm:p-6 lg:grid-cols-4">
+          <div class="text-center">
+            <p class="font-mono text-3xl font-bold text-lec-loss sm:text-4xl">87,4%</p>
+            <p class="mt-1 text-xs font-semibold uppercase tracking-wider text-slate-400">Taxa de Stop</p>
+          </div>
+          <div class="text-center">
+            <p class="font-mono text-3xl font-bold text-white sm:text-4xl">1.420+</p>
+            <p class="mt-1 text-xs font-semibold uppercase tracking-wider text-slate-400">Membros na Arquibancada</p>
+          </div>
+          <div class="text-center">
+            <p class="font-mono text-3xl font-bold text-lec-green sm:text-4xl">3.890</p>
+            <p class="mt-1 text-xs font-semibold uppercase tracking-wider text-slate-400">Reverências ao Urso</p>
+          </div>
+          <div class="text-center">
+            <p class="font-mono text-3xl font-bold text-lec-loss sm:text-4xl">9.999</p>
+            <p class="mt-1 text-xs font-semibold uppercase tracking-wider text-slate-400">Violinadas Registradas</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         3. MANTOS OFICIAIS (UNIFORMES COM ESCUDO REAL NO PEITO)
+    ========================================================================== -->
+    <section id="mantos" class="reveal border-y border-lec-border bg-lec-surface/70 py-16 sm:py-20">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mb-12 text-center">
+          <span class="text-xs font-bold uppercase tracking-[0.22em] text-lec-green">Coleção Oficial 2026</span>
+          <h2 class="mt-1 font-display text-4xl font-extrabold uppercase tracking-wide text-white sm:text-5xl">
+            Mantos <span class="text-lec-green">Oficiais</span>
+          </h2>
+          <p class="mx-auto mt-2 max-w-2xl text-sm text-slate-400 sm:text-base">
+            Uniformes desenvolvidos para encarar o pregão com estilo — do topo histórico ao preço médio infinito.
+          </p>
+        </div>
+
+        <div class="grid gap-6 md:grid-cols-3">
+          <!-- Manto 1: Titular Alviverde e Preto -->
+          <article class="group overflow-hidden rounded-3xl border border-lec-border bg-lec-bg p-6 transition hover:-translate-y-1 hover:border-lec-green">
+            <div class="relative mx-auto flex h-64 max-w-[260px] items-center justify-center rounded-2xl bg-lec-surface/60 p-4">
+              <svg viewBox="0 0 220 220" class="h-full w-full drop-shadow-xl" aria-label="Manto 1 Titular Alviverde e Preto">
+                <defs>
+                  <clipPath id="clipManto1">
+                    <path d="M58 26 L162 26 L204 68 L174 100 L152 78 L152 198 L68 198 L68 78 L46 100 L16 68 Z" />
+                  </clipPath>
+                </defs>
+                <!-- Listras verticais fiéis ao escudo (#00BA2E e #060806) -->
+                <g clip-path="url(#clipManto1)">
+                  <rect x="0" y="0" width="220" height="220" fill="#060806" />
+                  <rect x="28" y="0" width="22" height="220" fill="#00BA2E" />
+                  <rect x="72" y="0" width="22" height="220" fill="#00BA2E" />
+                  <rect x="116" y="0" width="22" height="220" fill="#00BA2E" />
+                  <rect x="160" y="0" width="22" height="220" fill="#00BA2E" />
+                </g>
+                <!-- Contorno e gola/punhos brancos -->
+                <path d="M58 26 L162 26 L204 68 L174 100 L152 78 L152 198 L68 198 L68 78 L46 100 L16 68 Z" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" />
+                <path d="M84 26 Q110 54 136 26" fill="none" stroke="#FFFFFF" stroke-width="7" />
+              </svg>
+              <!-- Escudo oficial aplicado no peito -->
+              <img src="loss esporte clube.webp" alt="Escudo LEC no peito" class="lec-logo-img absolute left-[53%] top-[33%] h-10 w-10 object-contain" />
+            </div>
+            <div class="mt-5">
+              <span class="rounded-full bg-lec-green/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-lec-green">Manto 1 • Titular</span>
+              <h3 class="mt-2 font-sport text-2xl font-bold text-white">Alviverde e Preto</h3>
+              <p class="mt-1 text-sm text-slate-400">Listras verticais em verde esmeralda #00BA2E e preto absoluto com gola e punhos brancos.</p>
+            </div>
+          </article>
+
+          <!-- Manto 2: Visitante Urso Polar -->
+          <article class="group overflow-hidden rounded-3xl border border-lec-border bg-lec-bg p-6 transition hover:-translate-y-1 hover:border-white/70">
+            <div class="relative mx-auto flex h-64 max-w-[260px] items-center justify-center rounded-2xl bg-lec-surface/60 p-4">
+              <svg viewBox="0 0 220 220" class="h-full w-full drop-shadow-xl" aria-label="Manto 2 Visitante Urso Polar">
+                <defs>
+                  <clipPath id="clipManto2">
+                    <path d="M58 26 L162 26 L204 68 L174 100 L152 78 L152 198 L68 198 L68 78 L46 100 L16 68 Z" />
+                  </clipPath>
+                </defs>
+                <g clip-path="url(#clipManto2)">
+                  <rect x="0" y="0" width="220" height="220" fill="#FFFFFF" />
+                  <!-- Listras finas verde e preto no centro -->
+                  <rect x="103" y="0" width="5" height="220" fill="#00BA2E" />
+                  <rect x="112" y="0" width="5" height="220" fill="#060806" />
+                  <!-- Faixas laterais nos ombros -->
+                  <rect x="0" y="180" width="220" height="10" fill="#00BA2E" />
+                  <rect x="0" y="190" width="220" height="8" fill="#060806" />
+                </g>
+                <path d="M58 26 L162 26 L204 68 L174 100 L152 78 L152 198 L68 198 L68 78 L46 100 L16 68 Z" fill="none" stroke="#00BA2E" stroke-width="4" stroke-linejoin="round" />
+                <path d="M84 26 Q110 54 136 26" fill="none" stroke="#060806" stroke-width="7" />
+              </svg>
+              <img src="loss esporte clube.webp" alt="Escudo LEC no peito" class="lec-logo-img absolute left-[53%] top-[33%] h-10 w-10 object-contain" />
+            </div>
+            <div class="mt-5">
+              <span class="rounded-full bg-white/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white">Manto 2 • Visitante</span>
+              <h3 class="mt-2 font-sport text-2xl font-bold text-white">Urso Polar</h3>
+              <p class="mt-1 text-sm text-slate-400">Branco puro inspirado no nosso mascote coroado, com listras finas em verde vibrante e preto.</p>
+            </div>
+          </article>
+
+          <!-- Manto 3: Alternativo Blackout de Stop Loss -->
+          <article class="group overflow-hidden rounded-3xl border border-lec-border bg-lec-bg p-6 transition hover:-translate-y-1 hover:border-lec-green-hover">
+            <div class="relative mx-auto flex h-64 max-w-[260px] items-center justify-center rounded-2xl bg-lec-surface/60 p-4">
+              <svg viewBox="0 0 220 220" class="h-full w-full drop-shadow-xl" aria-label="Manto 3 Blackout de Stop Loss">
+                <defs>
+                  <clipPath id="clipManto3">
+                    <path d="M58 26 L162 26 L204 68 L174 100 L152 78 L152 198 L68 198 L68 78 L46 100 L16 68 Z" />
+                  </clipPath>
+                </defs>
+                <g clip-path="url(#clipManto3)">
+                  <rect x="0" y="0" width="220" height="220" fill="#101410" />
+                  <!-- Gráfico de velas sutis em verde neon -->
+                  <g stroke="#00D636" opacity="0.45">
+                    <line x1="82" y1="115" x2="82" y2="170" stroke-width="1.5" />
+                    <rect x="78" y="130" width="8" height="24" fill="#00D636" />
+                    <line x1="100" y1="102" x2="100" y2="160" stroke-width="1.5" />
+                    <rect x="96" y="116" width="8" height="28" fill="#00D636" />
+                    <line x1="118" y1="120" x2="118" y2="180" stroke-width="1.5" />
+                    <rect x="114" y="135" width="8" height="32" fill="#EF4444" stroke="#EF4444" />
+                    <line x1="136" y1="130" x2="136" y2="188" stroke-width="1.5" />
+                    <rect x="132" y="146" width="8" height="28" fill="#00D636" />
+                  </g>
+                </g>
+                <path d="M58 26 L162 26 L204 68 L174 100 L152 78 L152 198 L68 198 L68 78 L46 100 L16 68 Z" fill="none" stroke="#00D636" stroke-width="4" stroke-linejoin="round" />
+                <path d="M84 26 Q110 54 136 26" fill="none" stroke="#00D636" stroke-width="6" />
+              </svg>
+              <img src="loss esporte clube.webp" alt="Escudo LEC no peito" class="lec-logo-img absolute left-[53%] top-[33%] h-10 w-10 object-contain" />
+            </div>
+            <div class="mt-5">
+              <span class="rounded-full bg-lec-green-hover/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-lec-green-hover">Manto 3 • Alternativo</span>
+              <h3 class="mt-2 font-sport text-2xl font-bold text-white">Blackout de Stop Loss</h3>
+              <p class="mt-1 text-sm text-slate-400">Preto grafite discreto com acabamento em verde neon #00D636 e silhueta de velas no abdômen.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         4. PLACAR AO VIVO — SIMULADOR DE TRADE INTERATIVO
+    ========================================================================== -->
+    <section id="simulador" class="reveal py-16 sm:py-20">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mb-10 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.22em] text-lec-green">Arena B3 • Pregão Ao Vivo</span>
+            <h2 class="mt-1 font-display text-4xl font-extrabold uppercase tracking-wide text-white sm:text-5xl">
+              Placar ao Vivo — <span class="text-lec-green">Simulador de Trade</span>
+            </h2>
+          </div>
+          <div class="flex items-center gap-3 rounded-xl border border-lec-border bg-lec-surface px-4 py-2 text-sm">
+            <span class="live-dot h-2.5 w-2.5 rounded-full bg-lec-green"></span>
+            <span class="font-semibold text-slate-300">Relógio:</span>
+            <span id="matchTimer" class="font-mono font-bold text-white">09:00:00</span>
+          </div>
+        </div>
+
+        <div class="overflow-hidden rounded-3xl border border-lec-border bg-lec-surface shadow-2xl">
+          <!-- Placar Eletrônico -->
+          <div class="grid items-center gap-6 border-b border-lec-border bg-lec-bg/80 p-6 sm:p-8 md:grid-cols-3">
+            <div class="text-center">
+              <p class="text-xs font-bold uppercase tracking-widest text-lec-green">Placar Gain</p>
+              <p id="gainCount" class="font-mono text-6xl font-bold text-lec-green">0</p>
+            </div>
+            <div class="rounded-2xl border border-lec-border bg-lec-card px-5 py-4 text-center">
+              <p class="text-xs font-bold uppercase tracking-widest text-slate-400">Saldo Virtual da Temporada</p>
+              <p id="virtualBalance" class="mt-1 font-mono text-3xl font-bold text-white">R$ 10.000,00</p>
+              <p id="lastResultBadge" class="mt-1 text-xs font-semibold text-slate-400">Escolha sua jogada abaixo</p>
+            </div>
+            <div class="text-center">
+              <p class="text-xs font-bold uppercase tracking-widest text-lec-loss">Placar Loss</p>
+              <p id="lossCount" class="font-mono text-6xl font-bold text-lec-loss">3</p>
+            </div>
+          </div>
+
+          <!-- Controles do Pênalti (Ordem) -->
+          <div class="grid gap-5 p-6 sm:p-8 lg:grid-cols-4">
+            <!-- Ativo -->
+            <div>
+              <label for="assetSelect" class="mb-2 block text-xs font-bold uppercase tracking-wider text-slate-400">Ativo da Rodada</label>
+              <select id="assetSelect" class="w-full rounded-xl border border-lec-border bg-lec-bg px-4 py-3 font-mono text-sm font-bold text-white focus:border-lec-green focus:outline-none">
+                <option value="WIN">WIN (Mini-Índice)</option>
+                <option value="WDO">WDO (Mini-Dólar)</option>
+                <option value="BTC">BTC (Bitcoin)</option>
+                <option value="MGLU3">MGLU3 (Magalu)</option>
+                <option value="PETR4">PETR4 (Petrobras)</option>
+              </select>
+            </div>
+
+            <!-- Direção -->
+            <div>
+              <span class="mb-2 block text-xs font-bold uppercase tracking-wider text-slate-400">Direção</span>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" id="dirBuyBtn" class="dir-btn rounded-xl border border-lec-green bg-lec-green/20 px-3 py-3 text-xs font-extrabold uppercase text-lec-green transition">
+                  Compra (Touro)
+                </button>
+                <button type="button" id="dirSellBtn" class="dir-btn rounded-xl border border-lec-border bg-lec-bg px-3 py-3 text-xs font-extrabold uppercase text-slate-300 transition hover:border-lec-loss hover:text-lec-loss">
+                  Venda (Urso)
+                </button>
+              </div>
+            </div>
+
+            <!-- Alavancagem -->
+            <div>
+              <label for="leverageRange" class="mb-2 flex justify-between text-xs font-bold uppercase tracking-wider text-slate-400">
+                <span>Alavancagem</span>
+                <span id="leverageLabel" class="font-mono text-lec-green">10x</span>
+              </label>
+              <input id="leverageRange" type="range" min="1" max="100" value="10" class="mt-2 h-2 w-full cursor-pointer accent-lec-green" />
+              <div class="mt-1 flex justify-between font-mono text-[10px] text-slate-500">
+                <span>1x</span><span>50x</span><span>100x</span>
+              </div>
+            </div>
+
+            <!-- Valor fictício -->
+            <div>
+              <label for="entryAmount" class="mb-2 block text-xs font-bold uppercase tracking-wider text-slate-400">Entrada Fictícia (R$)</label>
+              <input id="entryAmount" type="number" min="50" max="50000" step="50" value="500" class="w-full rounded-xl border border-lec-border bg-lec-bg px-4 py-3 font-mono text-sm font-bold text-white focus:border-lec-green focus:outline-none" />
+            </div>
+          </div>
+
+          <!-- Botão Executar -->
+          <div class="px-6 pb-6 sm:px-8">
+            <button
+              id="executeTradeBtn"
+              type="button"
+              class="w-full rounded-2xl bg-lec-green py-4 font-display text-2xl font-extrabold uppercase tracking-wider text-lec-bg transition hover:bg-lec-green-hover active:scale-[0.99] glow-green"
+            >
+              ⚽ Bater o Pênalti (Executar Ordem)
+            </button>
+          </div>
+
+          <!-- Narração esportiva -->
+          <div class="border-t border-lec-border bg-lec-card px-6 py-4 sm:px-8">
+            <p id="tradeNarration" class="text-sm font-medium text-slate-200 sm:text-base">
+              <strong class="mr-2 uppercase text-lec-green">Locutor:</strong>
+              "A bola está na marca da cal! Escolha o ativo, regule a alavancagem e bata o pênalti contra o mercado!"
+            </p>
+          </div>
+
+          <!-- Histórico de Lances da Partida -->
+          <div class="border-t border-lec-border bg-lec-bg/60 p-6 sm:px-8">
+            <h3 class="mb-3 text-xs font-bold uppercase tracking-widest text-slate-400">Histórico de Lances da Partida</h3>
+            <ul id="tradeHistory" class="space-y-2 text-xs sm:text-sm">
+              <li class="rounded-xl border border-lec-border bg-lec-surface px-4 py-2.5 text-slate-400">
+                Nenhum lance executado ainda nesta sessão. Faça sua primeira entrada!
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         5. ELENCO & COMISSÃO TÉCNICA (FILTRÁVEL + MODAL)
+    ========================================================================== -->
+    <section id="elenco" class="reveal border-y border-lec-border bg-lec-surface/70 py-16 sm:py-20">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mb-8 text-center">
+          <span class="text-xs font-bold uppercase tracking-[0.22em] text-lec-green">Escalação da Temporada</span>
+          <h2 class="mt-1 font-display text-4xl font-extrabold uppercase tracking-wide text-white sm:text-5xl">
+            Elenco & <span class="text-lec-green">Comissão Técnica</span>
+          </h2>
+          <p class="mx-auto mt-2 max-w-2xl text-sm text-slate-400">
+            Clique em qualquer jogador para abrir o histórico, maior loss e frase clássica de vestiário.
+          </p>
+        </div>
+
+        <!-- Filtros por posição -->
+        <div id="squadFilters" class="mb-10 flex flex-wrap justify-center gap-2"></div>
+
+        <!-- Grid de jogadores -->
+        <div id="squadGrid" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         6. GRÁFICO DA TEMPORADA (SVG PURO INTERATIVO — "LADEIRA ESMERALDA")
+    ========================================================================== -->
+    <section id="grafico" class="reveal py-16 sm:py-20">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mb-8 flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.22em] text-lec-green">Curva de Patrimônio Fictício</span>
+            <h2 class="mt-1 font-display text-4xl font-extrabold uppercase tracking-wide text-white sm:text-5xl">
+              Gráfico da Temporada — <span class="text-lec-green">Ladeira Esmeralda</span>
+            </h2>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-chart-view="real" class="chart-toggle-btn rounded-xl bg-lec-green px-4 py-2 text-xs font-extrabold uppercase tracking-wider text-lec-bg transition">
+              Lucro/Prejuízo Real
+            </button>
+            <button type="button" data-chart-view="expectation" class="chart-toggle-btn rounded-xl border border-lec-border bg-lec-surface px-4 py-2 text-xs font-extrabold uppercase tracking-wider text-slate-300 transition hover:border-lec-green">
+              Expectativa do Grupo
+            </button>
+          </div>
+        </div>
+
+        <div class="relative rounded-3xl border border-lec-border bg-lec-surface p-5 shadow-2xl sm:p-8">
+          <!-- Tooltip flutuante do SVG -->
+          <div id="chartTooltip" class="pointer-events-none absolute z-10 hidden rounded-xl border border-lec-green/50 bg-lec-bg px-3.5 py-2 text-xs shadow-xl">
+            <p id="tooltipMonth" class="font-bold text-white"></p>
+            <p id="tooltipValue" class="font-mono font-bold"></p>
+            <p id="tooltipNote" class="mt-0.5 max-w-[180px] text-[11px] text-slate-400"></p>
+          </div>
+
+          <div class="w-full overflow-x-auto">
+            <svg id="seasonChart" viewBox="0 0 840 320" class="h-auto w-full min-w-[540px]" role="img" aria-label="Gráfico interativo da temporada do Loss Esporte Clube"></svg>
+          </div>
+
+          <div class="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-lec-border pt-4 text-xs text-slate-400">
+            <div class="flex items-center gap-5">
+              <span class="inline-flex items-center gap-2 text-lec-green">
+                <span class="h-2.5 w-5 rounded-full bg-lec-green"></span> Respiro / Alta
+              </span>
+              <span class="inline-flex items-center gap-2 text-lec-loss">
+                <span class="h-2.5 w-5 rounded-full bg-lec-loss"></span> Queda Brusca / Violinada
+              </span>
+            </div>
+            <span>Passe o mouse ou toque nos pontos para ver os detalhes da rodada.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         7. GERADOR DE DESCULPAS PÓS-LOSS (COLETIVA DE IMPRENSA)
+    ========================================================================== -->
+    <section id="desculpas" class="reveal border-y border-lec-border bg-lec-surface/70 py-16 sm:py-20">
+      <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+        <div class="rounded-3xl border border-lec-green/30 bg-lec-bg p-6 text-center shadow-2xl sm:p-10">
+          <span class="inline-block rounded-full border border-lec-green/40 bg-lec-green/10 px-4 py-1 text-xs font-bold uppercase tracking-widest text-lec-green">
+            Coletiva de Imprensa Pós-Jogo
+          </span>
+          <h2 class="mt-4 font-display text-4xl font-extrabold uppercase tracking-wide text-white sm:text-5xl">
+            Gerador de <span class="text-lec-green">Desculpas Pós-Loss</span>
+          </h2>
+          <p class="mx-auto mt-2 max-w-xl text-sm text-slate-400 sm:text-base">
+            Levou violinada no pregão? Sorteie uma desculpa oficial e copie direto para mandar no grupo do WhatsApp.
+          </p>
+
+          <div class="mt-8 rounded-2xl border border-lec-border bg-lec-surface p-6 sm:p-8">
+            <p id="excuseTag" class="text-[11px] font-bold uppercase tracking-[0.2em] text-lec-green">Microfone Aberto</p>
+            <blockquote id="excuseText" class="mt-3 font-sport text-2xl leading-snug text-white sm:text-3xl">
+              "A corretora deu uma violinada exatamente no meu stop de R$ 50 antes de ir no alvo!"
+            </blockquote>
+          </div>
+
+          <div class="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
+            <button
+              id="generateExcuseBtn"
+              type="button"
+              class="inline-flex items-center justify-center gap-2 rounded-xl bg-lec-green px-6 py-3.5 text-sm font-extrabold uppercase tracking-wide text-lec-bg transition hover:bg-lec-green-hover glow-green"
+            >
+              🎙️ Sortear Nova Desculpa
+            </button>
+            <button
+              id="copyExcuseBtn"
+              type="button"
+              class="inline-flex items-center justify-center gap-2 rounded-xl border border-lec-border bg-lec-card px-6 py-3.5 text-sm font-bold uppercase tracking-wide text-white transition hover:border-lec-green hover:text-lec-green"
+            >
+              📋 Copiar para o WhatsApp
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         8. SALA DE TROFÉUS (COM MARCA D'ÁGUA SUTIL DO ESCUDO)
+    ========================================================================== -->
+    <section id="trofeus" class="reveal relative overflow-hidden py-16 sm:py-20">
+      <!-- Marca d'água sutil do escudo oficial -->
+      <img
+        src="loss esporte clube.webp"
+        alt=""
+        aria-hidden="true"
+        class="lec-logo-img pointer-events-none absolute -right-20 top-10 h-96 w-96 object-contain opacity-[0.04]"
+      />
+      <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mb-10 text-center">
+          <span class="text-xs font-bold uppercase tracking-[0.22em] text-lec-green">Galeria de Façanhas</span>
+          <h2 class="mt-1 font-display text-4xl font-extrabold uppercase tracking-wide text-white sm:text-5xl">
+            Sala de <span class="text-lec-green">Troféus</span>
+          </h2>
+        </div>
+
+        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <article class="rounded-2xl border border-lec-green/30 bg-lec-surface p-6 transition hover:-translate-y-1 hover:border-lec-green">
+            <div class="mb-3 text-4xl">👑</div>
+            <h3 class="font-sport text-2xl font-bold text-white">Coroa do Urso Polar</h3>
+            <p class="mt-2 text-sm text-slate-400">Honraria máxima para quem sobreviveu a um ano inteiro de Bear Market sem abandonar a resenha.</p>
+          </article>
+
+          <article class="rounded-2xl border border-lec-border bg-lec-surface p-6 transition hover:-translate-y-1 hover:border-lec-loss">
+            <div class="mb-3 text-4xl">🎻</div>
+            <h3 class="font-sport text-2xl font-bold text-white">Taça Violinada de Ouro</h3>
+            <p class="mt-2 text-sm text-slate-400">Pavio cirúrgico que tirou apenas o seu stop loss antes do gráfico voar na direção da sua análise.</p>
+          </article>
+
+          <article class="rounded-2xl border border-lec-border bg-lec-surface p-6 transition hover:-translate-y-1 hover:border-lec-loss">
+            <div class="mb-3 text-4xl">📉</div>
+            <h3 class="font-sport text-2xl font-bold text-white">Comprei no Topo e Vendi no Fundo</h3>
+            <p class="mt-2 text-sm text-slate-400">Timing impecável ao contrário. Uma verdadeira obra de arte da especulação amadora.</p>
+          </article>
+
+          <article class="rounded-2xl border border-lec-border bg-lec-surface p-6 transition hover:-translate-y-1 hover:border-lec-green">
+            <div class="mb-3 text-4xl">♾️</div>
+            <h3 class="font-sport text-2xl font-bold text-white">Copa Preço Médio Infinito</h3>
+            <p class="mt-2 text-sm text-slate-400">Para quem entrou para um day trade de 5 minutos e virou sócio majoritário da empresa.</p>
+          </article>
+
+          <article class="rounded-2xl border border-lec-border bg-lec-surface p-6 transition hover:-translate-y-1 hover:border-lec-green">
+            <div class="mb-3 text-4xl">🥬</div>
+            <h3 class="font-sport text-2xl font-bold text-white">Medalha Mão de Alface</h3>
+            <p class="mt-2 text-sm text-slate-400">Encerrou no primeiro candle de +R$ 15 e assistiu de fora à maior alta da semana.</p>
+          </article>
+
+          <article class="rounded-2xl border border-lec-green/30 bg-lec-surface p-6 transition hover:-translate-y-1 hover:border-lec-green">
+            <div class="mb-3 text-4xl">☕</div>
+            <h3 class="font-sport text-2xl font-bold text-white">Bandeja do Cafezinho</h3>
+            <p class="mt-2 text-sm text-slate-400">Prêmio coletivo para os membros que mantêm o bom humor às 09h01 com o mercado abrindo em gap.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         9. ESTATUTO DA ARQUIBANCADA (REGRAS DO WHATSAPP)
+    ========================================================================== -->
+    <section id="regras" class="reveal border-y border-lec-border bg-lec-surface/70 py-16 sm:py-20">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mb-10 text-center">
+          <span class="text-xs font-bold uppercase tracking-[0.22em] text-lec-green">Arbitragem Oficial</span>
+          <h2 class="mt-1 font-display text-4xl font-extrabold uppercase tracking-wide text-white sm:text-5xl">
+            Estatuto da <span class="text-lec-green">Arquibancada</span>
+          </h2>
+        </div>
+
+        <div class="grid gap-6 md:grid-cols-3">
+          <!-- Cartão Amarelo -->
+          <div class="rounded-2xl border border-yellow-500/40 bg-lec-bg p-6">
+            <div class="mb-4 flex items-center gap-3">
+              <div class="h-10 w-7 rounded-md bg-yellow-400 shadow-lg"></div>
+              <h3 class="font-sport text-2xl font-bold uppercase text-yellow-400">Cartão Amarelo</h3>
+            </div>
+            <ul class="space-y-2.5 text-sm text-slate-300">
+              <li>• Áudio gigante durante o pregão sem resumo em texto.</li>
+              <li>• Falar que ia entrar "all-in" e sumir depois do candle vermelho.</li>
+              <li>• Reclamar do mercado sem pagar a resenha da arquibancada.</li>
+            </ul>
+          </div>
+
+          <!-- Cartão Vermelho -->
+          <div class="rounded-2xl border border-lec-loss/40 bg-lec-bg p-6">
+            <div class="mb-4 flex items-center gap-3">
+              <div class="h-10 w-7 rounded-md bg-lec-loss shadow-lg"></div>
+              <h3 class="font-sport text-2xl font-bold uppercase text-lec-loss">Cartão Vermelho</h3>
+            </div>
+            <ul class="space-y-2.5 text-sm text-slate-300">
+              <li>• Proibido vender curso, sala de sinais paga ou robô milagroso.</li>
+              <li>• Expulsão imediata para spam, pirâmides e links suspeitos.</li>
+              <li>• Ofensas pessoais e falta de respeito com qualquer membro.</li>
+            </ul>
+          </div>
+
+          <!-- Checagem do VAR -->
+          <div class="rounded-2xl border border-lec-green/40 bg-lec-bg p-6">
+            <div class="mb-4 flex items-center gap-3">
+              <div class="flex h-10 w-10 items-center justify-center rounded-md border-2 border-lec-green font-mono text-xs font-extrabold text-lec-green">VAR</div>
+              <h3 class="font-sport text-2xl font-bold uppercase text-lec-green">Checagem do VAR</h3>
+            </div>
+            <ul class="space-y-2.5 text-sm text-slate-300">
+              <li>• Resenha saudável sempre acima de qualquer resultado financeiro.</li>
+              <li>• Cada membro assume 100% do próprio risco nas suas operações.</li>
+              <li>• Bateu print de gain? Tem que mostrar o print do stop também!</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         10. CTA FINAL PARA O WHATSAPP
+    ========================================================================== -->
+    <section class="reveal py-16 sm:py-24">
+      <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        <div class="rounded-3xl border border-lec-green/40 bg-gradient-to-br from-lec-surface via-lec-bg to-[#041207] p-8 text-center shadow-2xl sm:p-12">
+          <img src="loss esporte clube.webp" alt="Escudo Oficial Loss Esporte Clube" class="lec-logo-img glow-crest mx-auto mb-5 h-24 w-24 object-contain" />
+          <h2 class="font-display text-4xl font-extrabold uppercase tracking-wide text-white sm:text-6xl">
+            Venha Torcer com o <span class="text-lec-green">Urso Polar</span>
+          </h2>
+          <p class="mx-auto mt-3 max-w-2xl text-sm text-slate-300 sm:text-base">
+            Entre agora na comunidade do WhatsApp do Loss Esporte Clube (LEC) e faça parte da arquibancada mais divertida do mercado.
+          </p>
+          <a
+            href="#"
+            data-whatsapp-link
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-7 inline-flex items-center justify-center gap-2.5 rounded-xl bg-lec-green px-8 py-4 text-base font-extrabold uppercase tracking-wide text-lec-bg transition hover:-translate-y-0.5 hover:bg-lec-green-hover glow-green"
+          >
+            Entrar no Grupo do WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       FOOTER COMPLETO COM DISCLAIMER E CARREGADOR LOCAL DE LOGO
+  ========================================================================== -->
+  <footer class="border-t border-lec-border bg-[#040604] py-10">
+    <div class="mx-auto flex max-w-7xl flex-col items-center px-4 text-center sm:px-6 lg:px-8">
+      <img src="loss esporte clube.webp" alt="Escudo Oficial LEC" class="lec-logo-img mb-3 h-14 w-14 object-contain" />
+      <p class="font-display text-2xl font-extrabold uppercase tracking-wider text-white">
+        Loss Esporte <span class="text-lec-green">Clube</span> (LEC)
+      </p>
+      <p class="mx-auto mt-3 max-w-2xl text-xs leading-relaxed text-slate-400">
+        <strong class="text-lec-green">Aviso Legal:</strong> O Loss Esporte Clube (LEC) é uma comunidade recreativa, humorística e educativa sobre o mercado financeiro.
+        Nenhuma informação, simulação ou resenha deste site constitui recomendação de investimento.
+      </p>
+
+      <!-- Botão discreto para carregar o arquivo local "loss esporte clube.webp" no preview isolado -->
+      <div class="mt-6">
+        <label class="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-lec-border bg-lec-surface px-3.5 py-2 text-[11px] font-semibold text-slate-400 transition hover:border-lec-green hover:text-lec-green">
+          <span>🖼️ Testar com o arquivo loss esporte clube.webp local</span>
+          <input id="localLogoInput" type="file" accept="image/*" class="hidden" />
+        </label>
+      </div>
+
+      <p class="mt-5 text-[11px] text-slate-600">© 2026 Loss Esporte Clube (LEC). Todos os stops reservados.</p>
+    </div>
+  </footer>
+
+  <!-- MODAL: FICHA DO JOGADOR -->
+  <div id="playerModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="playerModalTitle">
+    <div id="playerModalBackdrop" class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
+    <div id="playerModalBody" class="relative w-full max-w-lg rounded-3xl border border-lec-green/40 bg-lec-surface p-6 shadow-2xl sm:p-8"></div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="pointer-events-none fixed bottom-6 left-1/2 z-50 -translate-x-1/2 translate-y-4 rounded-xl border border-lec-green/50 bg-lec-card px-5 py-3 text-sm font-bold text-white opacity-0 shadow-2xl transition-all duration-300"></div>
+
+  <!-- =========================================================================
+       JAVASCRIPT PURO (PT-BR)
+  ========================================================================== -->
+  <script>
+    // Link oficial do grupo do WhatsApp (troque aqui quando quiser atualizar)
+    const WHATSAPP_GROUP_URL = "https://chat.whatsapp.com/SEU_LINK_AQUI";
+
+    // Fallback SVG fiel ao escudo oficial ("loss esporte clube.webp") caso o preview isolado não ache o arquivo relativo
+    const OFFICIAL_CREST_FALLBACK_SVG = `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 270">
+        <defs>
+          <path id="topArc" d="M 38 78 Q 120 46 202 78" />
+          <clipPath id="shieldClip">
+            <path d="M120 12 L218 46 L218 140 C218 205 170 242 120 262 C70 242 22 205 22 140 L22 46 Z" />
+          </clipPath>
+        </defs>
+        <!-- Bordas externa preta, branca e verde -->
+        <path d="M120 4 L226 42 L226 142 C226 212 174 250 120 270 C66 250 14 212 14 142 L14 42 Z" fill="#060806" stroke="#FFFFFF" stroke-width="3" />
+        <g clip-path="url(#shieldClip)">
+          <!-- Fundo listrado vertical verde vibrante #00BA2E e preto -->
+          <rect x="0" y="0" width="240" height="270" fill="#060806" />
+          <rect x="30" y="80" width="26" height="190" fill="#00BA2E" />
+          <rect x="82" y="80" width="26" height="190" fill="#00BA2E" />
+          <rect x="134" y="80" width="26" height="190" fill="#00BA2E" />
+          <rect x="186" y="80" width="26" height="190" fill="#00BA2E" />
+          <!-- Topo preto do escudo -->
+          <rect x="0" y="0" width="240" height="96" fill="#060806" />
+        </g>
+        <!-- Arco verde interno -->
+        <path d="M22 46 L120 12 L218 46 L218 140 C218 205 170 242 120 262 C70 242 22 205 22 140 Z" fill="none" stroke="#00BA2E" stroke-width="5" />
+        <path d="M25 90 Q120 60 215 90" fill="none" stroke="#00BA2E" stroke-width="4" />
+        <!-- Coroa branca de 5 pontas com esferas -->
+        <g fill="#FFFFFF">
+          <path d="M98 44 L94 28 L108 36 L120 20 L132 36 L146 28 L142 44 Z" />
+          <circle cx="94" cy="27" r="3.2" />
+          <circle cx="120" cy="19" r="3.6" />
+          <circle cx="146" cy="27" r="3.2" />
+        </g>
+        <!-- Texto curvado LOSS ESPORTE CLUBE -->
+        <text fill="#FFFFFF" font-family="Arial Black, sans-serif" font-size="14" font-weight="900" letter-spacing="1.2">
+          <textPath href="#topArc" startOffset="50%" text-anchor="middle">LOSS ESPORTE CLUBE</textPath>
+        </text>
+        <!-- Texto LEC flanqueado por traços brancos -->
+        <polygon points="62,92 94,89 94,95" fill="#FFFFFF" />
+        <text x="120" y="98" text-anchor="middle" fill="#FFFFFF" font-family="Arial Black, sans-serif" font-size="20" font-weight="900" letter-spacing="2">LEC</text>
+        <polygon points="178,92 146,89 146,95" fill="#FFFFFF" />
+        <!-- Mascote Urso Polar branco estilizado em pé -->
+        <g fill="#FFFFFF" stroke="#060806" stroke-width="3" stroke-linejoin="round">
+          <circle cx="102" cy="116" r="8" />
+          <circle cx="138" cy="116" r="8" />
+          <path d="M94 228 L88 214 L88 182 C76 178 72 162 84 148 L96 132 C96 116 106 108 120 108 C134 108 144 116 144 132 L156 148 C168 162 164 178 152 182 L152 214 L146 228 L128 228 L126 196 L120 190 L114 196 L112 228 Z" />
+          <!-- Focinho e olhos -->
+          <circle cx="112" cy="126" r="2.2" fill="#060806" stroke="none" />
+          <circle cx="128" cy="126" r="2.2" fill="#060806" stroke="none" />
+          <ellipse cx="120" cy="136" rx="5" ry="3.5" fill="#060806" stroke="none" />
+        </g>
+      </svg>
+    `.trim();
+
+    const FALLBACK_DATA_URI = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(OFFICIAL_CREST_FALLBACK_SVG);
+
+    // Aplica o fallback automático em todas as imagens com classe .lec-logo-img
+    function initLogoFallbackAndUploader() {
+      const logos = document.querySelectorAll('.lec-logo-img');
+      logos.forEach(img => {
+        img.addEventListener('error', function handleErr() {
+          if (this.dataset.fallbackApplied) return;
+          this.dataset.fallbackApplied = 'true';
+          this.src = FALLBACK_DATA_URI;
+        });
+      });
+
+      // Carregador local discreto no Footer usando FileReader
+      const input = document.getElementById('localLogoInput');
+      input.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          document.querySelectorAll('.lec-logo-img').forEach(img => {
+            img.src = ev.target.result;
+          });
+          document.getElementById('siteFavicon').href = ev.target.result;
+          showToast('Escudo oficial carregado em toda a página!');
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // Aplica link do WhatsApp em todos os botões
+    function initWhatsAppLinks() {
+      document.querySelectorAll('[data-whatsapp-link]').forEach(link => {
+        link.href = WHATSAPP_GROUP_URL;
+      });
+    }
+
+    // Toast visual
+    let toastTimeout = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('opacity-0', 'translate-y-4');
+      el.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-4');
+        el.classList.remove('opacity-100', 'translate-y-0');
+      }, 2400);
+    }
+
+    // Copiar para clipboard (compatível com iFrame)
+    function copyText(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch {
+        showToast('Erro ao copiar texto.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function formatBRL(v) {
+      return v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    // Ticker Tape
+    function initTicker() {
+      const data = [
+        { s: 'LEC3', v: '▲ BEAR MARKET', c: 'text-lec-green' },
+        { s: 'WIN', v: '▼ -1.250 pts', c: 'text-lec-loss' },
+        { s: 'WDO', v: '▲ +18,5 pts', c: 'text-lec-green' },
+        { s: 'MGLU3', v: '▼ -94,2%', c: 'text-lec-loss' },
+        { s: 'BTC', v: '▼ -8,7%', c: 'text-lec-loss' },
+        { s: 'PETR4', v: '▲ +2,1%', c: 'text-lec-green' },
+        { s: 'STOP4', v: '▼ EXECUTADO', c: 'text-lec-loss' },
+      ];
+      const html = data.map(d => `
+        <span class="inline-flex items-center gap-2 whitespace-nowrap">
+          <strong class="text-white">${d.s}</strong>
+          <span class="font-mono font-bold ${d.c}">${d.v}</span>
+          <span class="text-lec-border">|</span>
+        </span>
+      `).join('');
+      document.getElementById('tickerTape').innerHTML = html + html;
+    }
+
+    // Menu Mobile
+    function initMobileMenu() {
+      const btn = document.getElementById('mobileMenuBtn');
+      const menu = document.getElementById('mobileMenu');
+      const openIco = document.getElementById('menuIconOpen');
+      const closeIco = document.getElementById('menuIconClose');
+
+      function toggle() {
+        const hidden = menu.classList.toggle('hidden');
+        openIco.classList.toggle('hidden', !hidden);
+        closeIco.classList.toggle('hidden', hidden);
+        btn.setAttribute('aria-expanded', String(!hidden));
+      }
+
+      btn.addEventListener('click', toggle);
+      document.querySelectorAll('.mobile-nav-link').forEach(a => a.addEventListener('click', () => {
+        if (!menu.classList.contains('hidden')) toggle();
+      }));
+    }
+
+    // Simulador de Trade (Placar ao Vivo)
+    function initSimulator() {
+      let gains = 0, losses = 3, balance = 10000, direction = 'BUY', seconds = 9 * 3600;
+      const historyEl = document.getElementById('tradeHistory');
+      let hasHistory = false;
+
+      // Relógio do pregão
+      setInterval(() => {
+        seconds++;
+        const h = String(Math.floor(seconds / 3600) % 24).padStart(2, '0');
+        const m = String(Math.floor((seconds % 3600) / 60)).padStart(2, '0');
+        const s = String(seconds % 60).padStart(2, '0');
+        document.getElementById('matchTimer').textContent = `${h}:${m}:${s}`;
+      }, 1000);
+
+      // Botões direção
+      const buyBtn = document.getElementById('dirBuyBtn');
+      const sellBtn = document.getElementById('dirSellBtn');
+      buyBtn.addEventListener('click', () => {
+        direction = 'BUY';
+        buyBtn.className = 'dir-btn rounded-xl border border-lec-green bg-lec-green/20 px-3 py-3 text-xs font-extrabold uppercase text-lec-green transition';
+        sellBtn.className = 'dir-btn rounded-xl border border-lec-border bg-lec-bg px-3 py-3 text-xs font-extrabold uppercase text-slate-300 transition hover:border-lec-loss hover:text-lec-loss';
+      });
+      sellBtn.addEventListener('click', () => {
+        direction = 'SELL';
+        sellBtn.className = 'dir-btn rounded-xl border border-lec-loss bg-lec-loss/20 px-3 py-3 text-xs font-extrabold uppercase text-lec-loss transition';
+        buyBtn.className = 'dir-btn rounded-xl border border-lec-border bg-lec-bg px-3 py-3 text-xs font-extrabold uppercase text-slate-300 transition hover:border-lec-green hover:text-lec-green';
+      });
+
+      // Alavancagem slider
+      const levRange = document.getElementById('leverageRange');
+      levRange.addEventListener('input', () => {
+        document.getElementById('leverageLabel').textContent = `${levRange.value}x`;
+      });
+
+      // Executar ordem ("Bater o Pênalti")
+      document.getElementById('executeTradeBtn').addEventListener('click', () => {
+        const asset = document.getElementById('assetSelect').value;
+        const lev = Number(levRange.value);
+        const amount = Math.max(50, Number(document.getElementById('entryAmount').value) || 500);
+        // Alavancagem maior aumenta chance de loss (fiel ao espírito do LEC)
+        const winChance = Math.max(0.12, 0.35 - lev * 0.002);
+        const isWin = Math.random() < winChance;
+        const factor = (Math.random() * 0.14 + 0.05) * (1 + lev / 30);
+        const delta = Math.round(amount * factor);
+
+        let narration = '';
+        if (isWin) {
+          gains++;
+          balance += delta;
+          narration = `GOOOOL DO URSO! ${direction === 'BUY' ? 'Compra' : 'Venda'} em ${asset} (${lev}x) entrou no ângulo! Lucro fictício de ${formatBRL(delta)}!`;
+          document.getElementById('lastResultBadge').textContent = `▲ GAIN: +${formatBRL(delta)}`;
+          document.getElementById('lastResultBadge').className = 'mt-1 text-xs font-bold text-lec-green';
+        } else {
+          losses++;
+          balance = Math.max(0, balance - delta);
+          narration = `VIOLINADA E PARA FORA! ${direction === 'BUY' ? 'Compra' : 'Venda'} em ${asset} (${lev}x) bateu na trave do stop! Loss fictício de ${formatBRL(delta)}.`;
+          document.getElementById('lastResultBadge').textContent = `▼ LOSS: -${formatBRL(delta)}`;
+          document.getElementById('lastResultBadge').className = 'mt-1 text-xs font-bold text-lec-loss';
+        }
+
+        document.getElementById('gainCount').textContent = gains;
+        document.getElementById('lossCount').textContent = losses;
+        document.getElementById('virtualBalance').textContent = formatBRL(balance);
+        document.getElementById('tradeNarration').innerHTML = `<strong class="mr-2 uppercase text-lec-green">Locutor:</strong>"${narration}"`;
+
+        if (!hasHistory) {
+          historyEl.innerHTML = '';
+          hasHistory = true;
+        }
+        const li = document.createElement('li');
+        li.className = `flex flex-wrap items-center justify-between gap-2 rounded-xl border px-4 py-2.5 ${isWin ? 'border-lec-green/30 bg-lec-green/10' : 'border-lec-loss/30 bg-lec-loss/10'}`;
+        li.innerHTML = `
+          <span class="font-semibold text-white">${asset} • ${direction === 'BUY' ? 'Touro (Compra)' : 'Urso (Venda)'} • ${lev}x</span>
+          <span class="font-mono font-bold ${isWin ? 'text-lec-green' : 'text-lec-loss'}">${isWin ? '+' : '-'}${formatBRL(delta)}</span>
+        `;
+        historyEl.prepend(li);
+        while (historyEl.children.length > 5) historyEl.lastChild.remove();
+      });
+    }
+
+    // Elenco & Comissão Técnica
+    const squadData = [
+      { num: '1', name: 'Muralha do Preço Médio', role: 'Goleiros do Preço Médio', cat: 'Goleiros', rating: '62', worst: 'Defendeu uma queda de -80% comprando mais a cada -5%.', quote: '"Se caiu, está em promoção!"' },
+      { num: '3', name: 'Zagueiro Stop Curto', role: 'Zaga do Stop Curto', cat: 'Zaga', rating: '58', worst: 'Tomou 4 violinadas seguidas antes das 09h15.', quote: '"Stop curto é segurança... e prejuízo rápido."' },
+      { num: '8', name: 'Maestro da Linha Tendência', role: 'Meio-Campo de Análise', cat: 'Meio-Campo', rating: '66', worst: 'Traçou um suporte que virou resistência em 10 segundos.', quote: '"Pelo gráfico de 1 minuto, ou sobe ou cai."' },
+      { num: '10', name: 'Urso do All-In', role: 'Ataque do All-In', cat: 'Ataque', rating: '71', worst: 'Entrou 100x vendido no Bitcoin cinco minutos antes da alta.', quote: '"Call de sexta é patrimônio nacional."' },
+      { num: '11', name: 'Rei do FOMO', role: 'Ataque do All-In', cat: 'Ataque', rating: '60', worst: 'Comprou topo histórico após 7 candles verdes seguidos.', quote: '"Agora vai! Não posso ficar de fora!"' },
+      { num: 'TEC', name: 'Prof. Bear Market', role: 'Meio-Campo de Análise', cat: 'Meio-Campo', rating: '75', worst: 'Deu aula de gerenciamento e foi stopado ao vivo.', quote: '"Sigam a disciplina que eu não segui."' },
+    ];
+    const squadCats = ['Todos', 'Goleiros', 'Zaga', 'Meio-Campo', 'Ataque'];
+
+    function openPlayerModal(p) {
+      const modal = document.getElementById('playerModal');
+      document.getElementById('playerModalBody').innerHTML = `
+        <button id="closePlayerModal" type="button" class="absolute right-4 top-4 rounded-lg p-2 text-slate-400 hover:bg-lec-card hover:text-white" aria-label="Fechar">✕</button>
+        <span class="text-xs font-bold uppercase tracking-widest text-lec-green">${p.role}</span>
+        <h3 id="playerModalTitle" class="mt-1 font-display text-4xl font-extrabold uppercase text-white">#${p.num} ${p.name}</h3>
+        <div class="mt-4 rounded-xl border border-lec-border bg-lec-bg p-4">
+          <p class="text-xs font-bold uppercase text-lec-loss">Maior Loss Registrado</p>
+          <p class="mt-1 text-sm text-slate-200">${p.worst}</p>
+        </div>
+        <blockquote class="mt-4 rounded-xl border border-lec-green/30 bg-lec-green/10 p-4 text-center font-sport text-xl text-lec-green">${p.quote}</blockquote>
+      `;
+      document.getElementById('closePlayerModal').addEventListener('click', () => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      });
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function renderSquad(cat) {
+      const grid = document.getElementById('squadGrid');
+      const list = cat === 'Todos' ? squadData : squadData.filter(p => p.cat === cat);
+      grid.innerHTML = '';
+      list.forEach(p => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'group rounded-2xl border border-lec-border bg-lec-bg p-5 text-left transition hover:-translate-y-1 hover:border-lec-green';
+        card.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="font-display text-4xl font-extrabold text-lec-green">#${p.num}</span>
+            <span class="rounded-lg bg-lec-surface px-2.5 py-1 font-mono text-xs font-bold text-white">OVR ${p.rating}</span>
+          </div>
+          <h3 class="mt-3 font-sport text-2xl font-bold text-white group-hover:text-lec-green">${p.name}</h3>
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">${p.role}</p>
+          <p class="mt-3 line-clamp-2 text-sm text-slate-300">${p.worst}</p>
+          <span class="mt-4 inline-block text-xs font-bold text-lec-green group-hover:underline">Ver detalhes →</span>
+        `;
+        card.addEventListener('click', () => openPlayerModal(p));
+        grid.appendChild(card);
+      });
+    }
+
+    function initSquad() {
+      const filters = document.getElementById('squadFilters');
+      squadCats.forEach((cat, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = cat;
+        btn.className = i === 0
+          ? 'sq-btn rounded-xl bg-lec-green px-4 py-2 text-xs font-extrabold uppercase text-lec-bg'
+          : 'sq-btn rounded-xl border border-lec-border bg-lec-bg px-4 py-2 text-xs font-bold uppercase text-slate-300 hover:border-lec-green';
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.sq-btn').forEach(b => b.className = 'sq-btn rounded-xl border border-lec-border bg-lec-bg px-4 py-2 text-xs font-bold uppercase text-slate-300 hover:border-lec-green');
+          btn.className = 'sq-btn rounded-xl bg-lec-green px-4 py-2 text-xs font-extrabold uppercase text-lec-bg';
+          renderSquad(cat);
+        });
+        filters.appendChild(btn);
+      });
+      document.getElementById('playerModalBackdrop').addEventListener('click', () => {
+        const m = document.getElementById('playerModal');
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+      });
+      renderSquad('Todos');
+    }
+
+    // Gráfico da Temporada (SVG puro com tooltip)
+    const chartData = [
+      { m: 'Jan', real: 10000, exp: 12000, note: 'Começo otimista.' },
+      { m: 'Fev', real: 8200, exp: 15500, note: 'Primeira violinada.' },
+      { m: 'Mar', real: 9100, exp: 19500, note: 'Respiro de alta!' },
+      { m: 'Abr', real: 6300, exp: 25000, note: 'Call de sexta azedou.' },
+      { m: 'Mai', real: 7100, exp: 31000, note: 'Preço médio salvou pouco.' },
+      { m: 'Jun', real: 4800, exp: 39000, note: 'Urso Polar sorriu.' },
+      { m: 'Jul', real: 5600, exp: 48000, note: 'Pequeno repique.' },
+      { m: 'Ago', real: 3900, exp: 58000, note: 'Payroll derrubou tudo.' },
+      { m: 'Set', real: 4400, exp: 70000, note: 'Sobrevivendo na raça.' },
+      { m: 'Out', real: 3100, exp: 84000, note: 'Stop curto sem parar.' },
+      { m: 'Nov', real: 3600, exp: 98000, note: 'Black Friday da bolsa.' },
+      { m: 'Dez', real: 2450, exp: 120000, note: 'Sobrou a amizade!' },
+    ];
+    let currentChartView = 'real';
+
+    function renderSeasonChart() {
+      const svg = document.getElementById('seasonChart');
+      const w = 840, h = 320, pl = 68, pr = 30, pt = 28, pb = 48;
+      const pw = w - pl - pr, ph = h - pt - pb;
+      const maxV = currentChartView === 'real' ? 12000 : 125000;
+      const xAt = i => pl + (i / (chartData.length - 1)) * pw;
+      const yAt = v => pt + ph - (v / maxV) * ph;
+
+      let out = '';
+      for (let step = 0; step <= 4; step++) {
+        const v = (maxV / 4) * step;
+        const y = yAt(v);
+        out += `<line x1="${pl}" y1="${y}" x2="${w - pr}" y2="${y}" stroke="#202B20" stroke-dasharray="4 4" />`;
+        out += `<text x="${pl - 10}" y="${y + 4}" text-anchor="end" fill="#64748b" font-size="11" font-family="monospace">R$ ${Math.round(v / 1000)}k</text>`;
+      }
+
+      // Segmentos coloridos (verde para alta, vermelho para queda)
+      for (let i = 0; i < chartData.length - 1; i++) {
+        const v1 = chartData[i][currentChartView];
+        const v2 = chartData[i + 1][currentChartView];
+        const col = v2 >= v1 ? '#00BA2E' : '#EF4444';
+        out += `<line x1="${xAt(i)}" y1="${yAt(v1)}" x2="${xAt(i + 1)}" y2="${yAt(v2)}" stroke="${col}" stroke-width="3.5" stroke-linecap="round" />`;
+      }
+
+      // Pontos e meses
+      chartData.forEach((d, i) => {
+        const x = xAt(i), y = yAt(d[currentChartView]);
+        const prev = i > 0 ? chartData[i - 1][currentChartView] : d[currentChartView];
+        const col = d[currentChartView] >= prev ? '#00BA2E' : '#EF4444';
+        out += `<text x="${x}" y="${h - 18}" text-anchor="middle" fill="#94a3b8" font-size="12">${d.m}</text>`;
+        out += `<circle class="chart-dot cursor-pointer" data-idx="${i}" cx="${x}" cy="${y}" r="6" fill="${col}" stroke="#060806" stroke-width="2" />`;
+      });
+
+      svg.innerHTML = out;
+
+      // Tooltip interativo
+      const tooltip = document.getElementById('chartTooltip');
+      svg.querySelectorAll('.chart-dot').forEach(dot => {
+        dot.addEventListener('mouseenter', (e) => {
+          const d = chartData[dot.dataset.idx];
+          document.getElementById('tooltipMonth').textContent = `Rodada: ${d.m}`;
+          document.getElementById('tooltipValue').textContent = formatBRL(d[currentChartView]);
+          document.getElementById('tooltipValue').className = `font-mono font-bold ${currentChartView === 'real' ? 'text-lec-loss' : 'text-lec-green'}`;
+          document.getElementById('tooltipNote').textContent = d.note;
+          tooltip.classList.remove('hidden');
+          tooltip.style.left = `${Math.min(e.offsetX + 18, 600)}px`;
+          tooltip.style.top = `${Math.max(e.offsetY - 12, 10)}px`;
+        });
+        dot.addEventListener('mouseleave', () => tooltip.classList.add('hidden'));
+      });
+    }
+
+    function initChart() {
+      document.querySelectorAll('.chart-toggle-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentChartView = btn.dataset.chartView;
+          document.querySelectorAll('.chart-toggle-btn').forEach(b => b.className = 'chart-toggle-btn rounded-xl border border-lec-border bg-lec-surface px-4 py-2 text-xs font-extrabold uppercase tracking-wider text-slate-300 transition hover:border-lec-green');
+          btn.className = 'chart-toggle-btn rounded-xl bg-lec-green px-4 py-2 text-xs font-extrabold uppercase tracking-wider text-lec-bg transition';
+          renderSeasonChart();
+        });
+      });
+      renderSeasonChart();
+    }
+
+    // Gerador de Desculpas Pós-Loss
+    const excuses = [
+      { t: 'Violinada', q: 'A corretora deu uma violinada exatamente no meu stop de R$ 50 antes de ir no alvo!' },
+      { t: 'Coletiva Powell', q: 'O Powell pigarreou no microfone e virou o mercado contra a minha análise perfeita.' },
+      { t: 'Acidente Doméstico', q: 'Meu gato pisou no teclado e mandou uma ordem de 50 contratos no topo!' },
+      { t: 'Servidor da Bolsa', q: 'O estagiário da corretora tropeçou no cabo do servidor bem na hora do meu gain.' },
+      { t: 'Investidor Forçado', q: 'Não foi loss, foi estratégia de longo prazo que começou agora.' },
+    ];
+    function initExcuses() {
+      let last = 0;
+      document.getElementById('generateExcuseBtn').addEventListener('click', () => {
+        let idx = Math.floor(Math.random() * excuses.length);
+        if (idx === last) idx = (idx + 1) % excuses.length;
+        last = idx;
+        document.getElementById('excuseTag').textContent = excuses[idx].t;
+        document.getElementById('excuseText').textContent = `"${excuses[idx].q}"`;
+      });
+      document.getElementById('copyExcuseBtn').addEventListener('click', () => {
+        const txt = `${document.getElementById('excuseText').textContent} — Loss Esporte Clube (LEC)`;
+        copyText(txt, 'Copiado! Só colar no WhatsApp.');
+      });
+    }
+
+    // Animações suaves no scroll
+    function initScrollReveal() {
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) entry.target.classList.add('visible');
+        });
+      }, { threshold: 0.1 });
+      document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+    }
+
+    // Inicialização
+    window.addEventListener('DOMContentLoaded', () => {
+      initLogoFallbackAndUploader();
+      initWhatsAppLinks();
+      initTicker();
+      initMobileMenu();
+      initSimulator();
+      initSquad();
+      initChart();
+      initExcuses();
+      initScrollReveal();
+    });
+  </script>
+</body>
+</html>
